@@ -521,6 +521,8 @@ section[id] { scroll-margin-top: 70px; }
 .mob-zone-tabs { display: none; }
 .mob-swipe-hint { display: none; font-size: 12px; color: var(--ink-3); margin-bottom: 10px; }
 .mob-grid-toggle { display: none; }
+.mob-only { display: none; }
+.mob-cat-bar { display: none; }
 
 /* 手机端全程固定吸底转化栏（桌面端隐藏） */
 .mob-sticky {
@@ -529,10 +531,10 @@ section[id] { scroll-margin-top: 70px; }
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
-  padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+  padding: 7px 14px calc(7px + env(safe-area-inset-bottom));
   gap: 10px;
 }
-.mob-sticky a, .mob-sticky button { flex: 1; padding: 10px 10px; font-size: 13.5px; font-weight: 600; text-align: center; }
+.mob-sticky a, .mob-sticky button { flex: 1; padding: 9.5px 10px; font-size: 13px; font-weight: 600; text-align: center; }
 
 /* 中等屏幕适配（<= 1080px） */
 @media (max-width: 1080px) {
@@ -543,62 +545,77 @@ section[id] { scroll-margin-top: 70px; }
   .gal-outer-circle { width: 42px; height: 42px; font-size: 22px; }
 }
 
-/* 手机端独立大牌视觉重排（<= 860px：单行极简顶栏 + 满宽出血大图 + 大卡横滑 + 零压迫感） */
+/* 手机端独立奢牌画册重排（<= 860px：极简1行顶栏 + 满屏大图 + 1行4格硬数 + 1行4大类不截断 + 单卡大片横滑 + 全屏详情抽屉） */
 @media (max-width: 860px) {
-  section[id] { scroll-margin-top: 56px; }
+  section[id] { scroll-margin-top: 52px; }
+  .desk-only { display: none !important; }
+  .mob-only { display: inline !important; }
+
   .topbar-inner { padding: 0 16px; height: 48px; }
   .brand { font-size: 14px; letter-spacing: 0.06em; }
   .nav-links, .nav-btn, .mob-subnav { display: none; }
   .mob-inline-nav { display: flex; }
 
   .wrap { padding: 0 16px; }
-  .hero { padding: 18px 0 0; }
+  .hero { padding: 16px 0 0; }
   .hero .eyebrow { display: none; }
-  .hero-top { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 14px; }
-  .hero h1 { font-size: 27px; line-height: 1.24; }
+  .hero-top { flex-direction: column; align-items: flex-start; gap: 5px; margin-bottom: 12px; }
+  .hero h1 { font-size: 26px; line-height: 1.24; letter-spacing: -0.01em; }
   .mob-br { display: inline; }
   .gal-desk-hint { display: none; }
   .hero-meta { font-size: 12px; padding-bottom: 0; white-space: normal; color: var(--ink-3); }
   .hero-banner {
     margin: 0 -16px; width: calc(100% + 32px);
-    aspect-ratio: 4 / 3; max-height: 340px;
+    aspect-ratio: 4 / 3; max-height: 330px;
     border-left: none; border-right: none; border-bottom: none;
   }
 
-  .stats-band { padding: 18px 0; }
-  .stats { grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 0 16px; }
-  .stat { border-left: none; padding-left: 0; border-top: 1px solid #262624; padding-top: 10px; }
-  .stat:nth-child(1), .stat:nth-child(2) { border-top: none; padding-top: 0; }
-  .stat strong { font-size: 20px; margin-bottom: 2px; }
-  .stat span { font-size: 12px; }
+  /* 实力数字带：手机端压缩成高级精致的 1 行 4 格，不再吃掉半屏 */
+  .stats-band { padding: 14px 0; }
+  .stats { grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 10px; }
+  .stat { border-left: 1px solid #2A2A28; padding-left: 6px; padding-right: 4px; text-align: center; }
+  .stat:first-child { border-left: none; padding-left: 0; }
+  .stat strong { font-size: 14px; margin-bottom: 3px; letter-spacing: 0; white-space: nowrap; }
+  .stat span { font-size: 10.5px; color: #AEACA4; display: block; line-height: 1.25; white-space: nowrap; }
 
-  .section { padding: 38px 0; }
-  .sec-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
-  .sec-head .eyebrow { margin-bottom: 4px; font-size: 11.5px; }
-  .sec-head h2 { font-size: 22px; line-height: 1.3; }
-  .sec-head p { font-size: 13.5px; line-height: 1.62; }
+  /* 通用板块：手机端隐藏冗长电脑段落，只留1行小标＋1行有力短标题 */
+  .section { padding: 30px 0; }
+  .sec-head { grid-template-columns: 1fr; gap: 0; margin-bottom: 14px; }
+  .sec-head .eyebrow { margin-bottom: 4px; font-size: 11px; letter-spacing: 0.06em; }
+  .sec-head h2 { font-size: 21px; line-height: 1.28; }
+  .sec-head p { display: none; }
 
-  /* 手机产品区：单行 4 分类胶囊 + 超大单卡横滑画廊（彻底干掉2x2丑断字和9行万里长城） */
+  /* 手机产品选品区：零废话！1行极简抬头 + 1行4格完整大类（绝不截断！）+ 超大单卡横滑大片 */
+  #catalog .sec-head { display: none; }
+  .mob-cat-bar {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .mob-cat-bar h2 { font-size: 21px; font-weight: 700; color: var(--ink); }
+  .mob-cat-bar span { font-size: 12px; color: var(--ink-3); }
+
   .scene-grid { display: none; }
   .mob-zone-tabs {
-    display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; margin: 0 -16px 14px; padding: 0 16px 2px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    margin-bottom: 14px;
   }
-  .mob-zone-tabs::-webkit-scrollbar { display: none; }
   .mob-ztab {
-    flex: 0 0 auto; background: #FFFFFF; color: var(--ink-2);
-    border: 1px solid var(--line); padding: 8px 13px;
-    font-size: 13px; font-weight: 600; white-space: nowrap;
+    background: #FFFFFF; color: var(--ink);
+    border: 1px solid var(--line); padding: 8px 4px 7px;
+    text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
+  .mob-ztab strong { font-size: 12.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  .mob-ztab small { font-size: 10.5px; color: var(--ink-3); font-weight: 500; line-height: 1.1; }
   .mob-ztab.active { background: #111111; color: #FFFFFF; border-color: #111111; }
+  .mob-ztab.active small { color: #CECCC4; }
 
   .catalog-panel { background: transparent; border: none; padding: 0; }
   .catalog-head {
-    border-bottom: none; padding-bottom: 0; margin-bottom: 10px;
-    align-items: center;
+    border-bottom: none; padding-bottom: 0; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .catalog-title { font-size: 14.5px; }
-  .catalog-hint { font-size: 12px; }
+  .catalog-title { font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+  .catalog-hint { font-size: 12px; font-weight: 700; color: var(--ink); }
 
   .catalog-grid {
     display: flex; gap: 12px; overflow-x: auto;
@@ -607,8 +624,8 @@ section[id] { scroll-margin-top: 70px; }
   }
   .catalog-grid::-webkit-scrollbar { display: none; }
   .catalog-grid .prod-card {
-    flex: 0 0 82vw; max-width: 324px; scroll-snap-align: center;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    flex: 0 0 84vw; max-width: 332px; scroll-snap-align: center;
+    border-width: 1px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
   }
   .catalog-grid.mob-expanded {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
@@ -619,60 +636,104 @@ section[id] { scroll-margin-top: 70px; }
   .prod-meta { padding: 11px 12px 12px; }
   .prod-meta-top strong { font-size: 13px; }
   .prod-meta-top em { font-size: 11.5px; }
-  .prod-meta-name { font-size: 13px; }
-  .catalog-grid.mob-expanded .prod-meta { padding: 8px 9px 10px; }
+  .prod-meta-name { font-size: 13px; min-height: auto; -webkit-line-clamp: 1; }
+  .catalog-grid.mob-expanded .prod-meta { padding: 8px 9px 9px; }
   .catalog-grid.mob-expanded .prod-meta-top strong { font-size: 11.5px; }
-  .catalog-grid.mob-expanded .prod-meta-name { font-size: 11.5px; }
+  .catalog-grid.mob-expanded .prod-meta-name { font-size: 11.5px; -webkit-line-clamp: 2; min-height: 2.8em; }
 
   .mob-grid-toggle {
-    display: block; width: 100%; margin-top: 10px;
+    display: block; width: 100%; margin-top: 8px;
     background: #FFFFFF; color: var(--ink); border: 1px solid var(--line);
-    padding: 10px 14px; font-size: 13px; font-weight: 600; text-align: center;
+    padding: 9px 14px; font-size: 12.5px; font-weight: 600; text-align: center;
   }
 
-  /* 手机毛玻璃悬浮大画廊 */
-  .gallery-bg { padding: 8px 8px 8px; }
+  /* 手机全屏沉浸上滑详情页（彻底告别局促小方框，顶底固定操控、中间满屏看大图与分层） */
+  .gallery-bg {
+    padding: 0; background: #FFFFFF;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    justify-content: flex-start; align-items: stretch;
+  }
   .gal-outer-nav { display: none; }
-  .gal-mob-step { display: inline-flex; align-items: center; }
-  .gal-bar { padding: 10px 12px; }
+  .gal-mob-step { display: inline-flex; align-items: center; padding: 5px 9px; font-size: 12px; }
+  .gal-shell {
+    width: 100%; max-width: none; flex: 1; max-height: none; min-height: 0;
+    border: none; box-shadow: none;
+  }
+  .gal-bar { padding: 8px 12px; background: #FFFFFF; }
   .gal-zone-tag { display: none; }
-  .gal-shell { max-height: calc(100vh - 92px); }
-  .viewer-grid { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+  .gal-counter { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .viewer-grid {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 0 16px 20px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .viewer-stage { gap: 10px; }
+  .stage-viewport {
+    margin: 0 -16px; width: calc(100% + 32px);
+    border-left: none; border-right: none; border-top: none;
+  }
+  .view-pills {
+    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding-bottom: 2px;
+  }
+  .view-pills::-webkit-scrollbar { display: none; }
+  .view-pill { flex: 0 0 auto; white-space: nowrap; padding: 6px 11px; font-size: 12px; }
+  .viewer-info { gap: 14px; }
+  .v-code { font-size: 12px; margin-bottom: 4px; }
   .viewer-info h3 { font-size: 18px; margin-bottom: 10px; }
-  .gal-filmstrip-wrap { margin-top: 8px; padding: 6px 8px; }
-  .gal-mini { flex: 0 0 82px; }
+  .v-specs { gap: 8px; margin-bottom: 10px; }
+  .v-spec-box { padding: 8px 10px; }
+  .v-spec-box span { font-size: 11px; }
+  .v-spec-box strong { font-size: 12.5px; }
+  .v-craft { font-size: 13px; line-height: 1.6; }
+  .v-tip { font-size: 12px; padding: 8px 10px; }
+  .gal-filmstrip-wrap {
+    margin-top: 0; max-width: none;
+    background: #FAF9F6; border: none; border-top: 1px solid var(--line);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .gal-mini {
+    flex: 0 0 76px; background: #FFFFFF; border: 1.5px solid var(--line); opacity: 1;
+  }
+  .gal-mini.active { border-color: #111111; background: #111111; color: #FFFFFF; }
+  .gal-mini span { font-size: 10.5px; padding: 3px 5px; text-align: center; }
 
-  /* 手机车间 / 制造标准 / 合作流程：全部改为轻快大卡横滑，页面长度直降一半 */
-  .mob-swipe-hint { display: block; }
+  /* 手机车间 / 制造标准 / 合作流程：杂志画册横滑，短句不啰嗦 */
+  .mob-swipe-hint { display: block; margin-top: -6px; margin-bottom: 10px; font-size: 11.5px; }
   .fac-grid, .std-grid, .steps {
     display: flex; gap: 12px; overflow-x: auto;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; margin: 0 -16px; padding: 0 16px 6px;
+    scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px;
   }
   .fac-grid::-webkit-scrollbar, .std-grid::-webkit-scrollbar, .steps::-webkit-scrollbar { display: none; }
-  .fac-card { flex: 0 0 84vw; max-width: 332px; scroll-snap-align: start; }
-  .std-card, .step { flex: 0 0 78vw; max-width: 306px; scroll-snap-align: start; padding: 18px 16px; }
-  .fac-copy { padding: 14px 16px 16px; }
-  .fac-copy h3 { font-size: 15.5px; }
+  .fac-card { flex: 0 0 85vw; max-width: 334px; scroll-snap-align: start; }
+  .fac-copy { padding: 12px 14px 14px; }
+  .fac-copy h3 { font-size: 15px; margin-bottom: 5px; }
+  .fac-copy p { font-size: 12.5px; line-height: 1.58; }
+  .std-card, .step { flex: 0 0 74vw; max-width: 290px; scroll-snap-align: start; padding: 16px 15px; }
+  .std-card h3, .step h3 { font-size: 15px; margin-bottom: 6px; }
+  .std-card p, .step p { font-size: 12.5px; line-height: 1.58; }
 
   .shw-main {
-    margin: 0 -16px 14px; width: calc(100% + 32px);
+    margin: 0 -16px 12px; width: calc(100% + 32px);
     aspect-ratio: 16 / 10; border-left: none; border-right: none;
   }
-  .shw-sub { grid-template-columns: 1fr; }
-  .shw-sub img { min-height: 200px; }
+  .shw-sub { grid-template-columns: 1fr; border-left: none; border-right: none; margin: 0 -16px; width: calc(100% + 32px); }
+  .shw-sub img { min-height: 210px; }
   .shw-sub-copy { padding: 18px 16px; gap: 10px; }
-  .shw-sub-copy h3 { font-size: 19px; }
-  .btn-row .btn-primary, .btn-row .btn-outline { flex: 1; min-width: 132px; padding: 11px 12px; font-size: 13.5px; }
+  .shw-sub-copy h3 { font-size: 18.5px; }
+  .shw-sub-copy p { font-size: 13px; line-height: 1.62; }
+  .addr-bar { font-size: 12.5px; padding: 10px 12px; }
+  .btn-row .btn-primary, .btn-row .btn-outline { flex: 1; min-width: 130px; padding: 10px 12px; font-size: 13px; }
 
-  .cta-section { padding: 38px 0; }
-  .cta-inner { flex-direction: column; align-items: flex-start; gap: 16px; padding: 0 16px; }
-  .cta-inner h2 { font-size: 21px; }
-  .btn-white { width: 100%; padding: 12px 20px; }
+  .cta-section { padding: 32px 0; }
+  .cta-inner { flex-direction: column; align-items: flex-start; gap: 14px; padding: 0 16px; }
+  .cta-inner h2 { font-size: 20px; margin-bottom: 4px; }
+  .cta-inner p { font-size: 13px; }
+  .btn-white { width: 100%; padding: 12px 18px; font-size: 14px; }
 
-  .footer { padding: 20px 16px 76px; font-size: 12.5px; line-height: 1.75; }
-  .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .footer-copy { display: inline-block; margin-left: 0; margin-top: 8px; padding: 5px 12px; }
+  .footer { padding: 18px 16px 72px; font-size: 12px; line-height: 1.75; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .footer-copy { display: inline-block; margin-left: 0; margin-top: 6px; padding: 4px 11px; }
   .mob-sticky { display: flex; }
 }
 </style>
@@ -714,17 +775,17 @@ section[id] { scroll-margin-top: 70px; }
   </section>
 </div>
 
-<!-- 2. 实力数字带 -->
+<!-- 2. 实力数字带（桌面长注 / 手机极简1行4格） -->
 <section class="stats-band">
   <div class="stats">
-    <div class="stat"><strong>2010 起</strong><span>深耕佛山顺德源头制造</span></div>
-    <div class="stat"><strong>36 + 7 款</strong><span>成熟床垫公模配同车软床</span></div>
-    <div class="stat"><strong>1 张起订</strong><span>支持无标白牌与按需绣标</span></div>
-    <div class="stat"><strong>100% 平放</strong><span>零挤压护边直发全国</span></div>
+    <div class="stat"><strong>2010 起</strong><span class="desk-only">深耕佛山顺德源头制造</span><span class="mob-only">顺德源头</span></div>
+    <div class="stat"><strong>36 + 7 款</strong><span class="desk-only">成熟床垫公模配同车软床</span><span class="mob-only">整床软床</span></div>
+    <div class="stat"><strong>1 张起订</strong><span class="desk-only">支持无标白牌与按需绣标</span><span class="mob-only">白牌绣标</span></div>
+    <div class="stat"><strong><span class="desk-only">100% 平放</span><span class="mob-only">整张平放</span></strong><span class="desk-only">零挤压护边直发全国</span><span class="mob-only">护边直发</span></div>
   </div>
 </section>
 
-<!-- 3. 核心交互区：四大工艺场景 -> 清爽平铺画册墙 -> 点击居中毛玻璃悬浮大画廊 -->
+<!-- 3. 核心交互区：桌面四大场景画册墙 / 手机1行4格大类 + 大片单卡横滑 + 全屏上滑详情页 -->
 <section id="catalog" class="section tint">
   <div class="wrap">
     <div class="sec-head">
@@ -733,6 +794,11 @@ section[id] { scroll-margin-top: 70px; }
         <h2>按真实工艺与弹簧分类，点图居中看细节与分层</h2>
       </div>
       <p>先选工艺大类，页面下方直接整齐铺开本区全部实拍款式；点中任意一张即居中浮起、四周毛玻璃沉浸端详，不用退回就能左右挪遍每一款与全部视角。</p>
+    </div>
+
+    <div class="mob-cat-bar">
+      <h2>四大工艺选品</h2>
+      <span>共 43 款 · 点图看 5 视角与分层</span>
     </div>
 
     <div class="scene-grid" id="sceneGrid"></div>
@@ -792,7 +858,7 @@ section[id] { scroll-margin-top: 70px; }
     <div class="sec-head">
       <div>
         <div class="eyebrow">总部实景大展厅</div>
-        <h2>顺德总部实景大展厅，欢迎实地看厂试睡</h2>
+        <h2>顺德总部实景大展厅，<br class="mob-br" />欢迎实地看厂试睡</h2>
       </div>
       <p>自 2010 年起步至今，全系手工拉扣高定、酒店工程与护脊款均在顺德总部展厅成排陈列，支持现场试睡与逐层查看真料样块。</p>
     </div>
@@ -1019,10 +1085,10 @@ let lastViewedIdx = -1;
 let mobGridExpanded = false;
 let lastTopic = "免费申领真材剖面样盒";
 const MOB_ZONE_SHORT = {
-  z1: "01 手工高定",
-  z2: "02 独立袋主力",
-  z3: "03 护脊与整网",
-  z4: "04 软床与床箱"
+  z1: "手工高定",
+  z2: "独立袋",
+  z3: "护脊整网",
+  z4: "软床床箱"
 };
 
 function syncBodyLock() {
@@ -1051,7 +1117,7 @@ function renderScenes() {
       const mt = document.createElement("button");
       mt.type = "button";
       mt.className = "mob-ztab" + (zk === curZone ? " active" : "");
-      mt.textContent = (MOB_ZONE_SHORT[zk] || z.title) + " (" + z.products.length + ")";
+      mt.innerHTML = '<strong>' + (MOB_ZONE_SHORT[zk] || z.title) + '</strong><small>' + z.products.length + ' 款</small>';
       mt.onclick = () => selectZone(zk);
       mobTabs.appendChild(mt);
     }
@@ -1074,18 +1140,35 @@ function toggleMobGrid() {
   const z = ZONES[curZone];
   grid.classList.toggle("mob-expanded", mobGridExpanded);
   const btn = document.getElementById("mobGridToggle");
-  if (btn) btn.textContent = mobGridExpanded ? "收起回单卡大图横滑" : ("切换平铺查看全部 " + z.products.length + " 款");
+  if (btn) btn.textContent = mobGridExpanded ? "收起回单卡大片横滑" : ("平铺查看本区全部 " + z.products.length + " 款");
+  updateMobSwipeCounter();
+}
+
+function updateMobSwipeCounter() {
+  const z = ZONES[curZone];
+  const hint = document.getElementById("catalogHint");
+  const titleEl = document.getElementById("catalogTitle");
+  if (!hint || !titleEl) return;
+  if (window.innerWidth <= 860) {
+    const grid = document.getElementById("catalogGrid");
+    if (mobGridExpanded) {
+      titleEl.textContent = (MOB_ZONE_SHORT[curZone] || z.title) + " · 两列全览";
+      hint.textContent = "共 " + z.products.length + " 款";
+    } else {
+      const firstCard = grid.querySelector(".prod-card");
+      const step = firstCard ? (firstCard.offsetWidth + 12) : 300;
+      const idx = Math.min(z.products.length, Math.max(1, Math.round(grid.scrollLeft / step) + 1));
+      titleEl.textContent = "左右滑动换款 · 点大图看细节";
+      hint.textContent = idx + " / " + z.products.length;
+    }
+  } else {
+    titleEl.textContent = z.title + "（共 " + z.products.length + " 款）";
+    hint.textContent = "点击任意一张床垫，居中毛玻璃悬浮放大查验多视角与材料分层";
+  }
 }
 
 function buildCatalogGrid() {
   const z = ZONES[curZone];
-  document.getElementById("catalogTitle").textContent = z.title + "（共 " + z.products.length + " 款）";
-  const hint = document.getElementById("catalogHint");
-  if (hint) {
-    hint.textContent = window.innerWidth <= 860
-      ? "左右横滑看大图 · 点任意一张居中查多视角与分层"
-      : "点击任意一张床垫，居中毛玻璃悬浮放大查验多视角与材料分层";
-  }
   const grid = document.getElementById("catalogGrid");
   grid.classList.toggle("mob-expanded", mobGridExpanded);
   grid.innerHTML = "";
@@ -1105,8 +1188,14 @@ function buildCatalogGrid() {
   });
   grid.scrollLeft = 0;
   const tog = document.getElementById("mobGridToggle");
-  if (tog) tog.textContent = mobGridExpanded ? "收起回单卡大图横滑" : ("切换平铺查看全部 " + z.products.length + " 款");
+  if (tog) tog.textContent = mobGridExpanded ? "收起回单卡大片横滑" : ("平铺查看本区全部 " + z.products.length + " 款");
+  updateMobSwipeCounter();
 }
+
+document.getElementById("catalogGrid").addEventListener("scroll", () => {
+  if (window.innerWidth <= 860 && !mobGridExpanded) updateMobSwipeCounter();
+}, { passive: true });
+window.addEventListener("resize", updateMobSwipeCounter);
 
 function markViewedCard() {
   lastViewedIdx = curProdIdx;
