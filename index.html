@@ -121,6 +121,7 @@ section[id] { scroll-margin-top: 70px; }
 .stat:first-child { border-left: none; padding-left: 0; }
 .stat strong { display: block; font-size: 25px; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 4px; color: #FFFFFF; }
 .stat span { font-size: 13.5px; color: #C9C7C0; }
+.stat strong span { font-size: inherit; font-weight: inherit; color: inherit; }
 
 /* 通用板块 */
 .section { padding: 70px 0; }
@@ -1213,9 +1214,8 @@ function buildCatalogGrid() {
     card.type = "button";
     card.className = "prod-card" + (idx === lastViewedIdx ? " viewed" : "");
     const vCount = (p.views || []).length;
-    const lazyTag = idx < 3 ? "" : ' loading="lazy"';
     card.innerHTML =
-      '<div class="prod-thumb"><img src="' + p.thumb + '" alt="' + p.name + '"' + lazyTag + ' onerror="_fallbackSrc(this)" /><span class="prod-badge">' + vCount + ' 视角</span></div>' +
+      '<div class="prod-thumb"><img src="' + p.thumb + '" alt="' + p.name + '" onerror="_fallbackSrc(this)" /><span class="prod-badge">' + vCount + ' 视角</span></div>' +
       '<div class="prod-meta">' +
         '<div class="prod-meta-top"><strong>' + p.code + ' · ' + p.thick + '</strong><em>' + p.firm + '</em></div>' +
         '<div class="prod-meta-name">' + p.name + '</div>' +
